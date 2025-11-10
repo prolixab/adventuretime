@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Text Adventure (Graph + BFS Demo)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="start-screen" class="start-screen">
+    <div class="start-content">
+      <img src="img/Monty Hall.png" alt="Monty Hall" class="start-image" />
+      <h1 class="start-title">The Mystery of Monty Hall</h1>
+      <div class="start-instructions">
+        <p><strong>Welcome to the mysterious mansion!</strong></p>
+        <p>Explore the rooms, examine objects, and uncover the secrets hidden within.</p>
+        <p><strong>How to Play:</strong></p>
+        <ul>
+          <li>Use <strong>n/s/e/w/u/d</strong> or <strong>go [direction]</strong> to move</li>
+          <li>Type <strong>look</strong> or <strong>examine [object]</strong> to investigate</li>
+        </ul>
+        <p>Find the secret code to solve the mystery!</p>
+      </div>
+      <button id="start-btn" class="start-button">Begin Your Journey</button>
+    </div>
+  </div>
+
+  <div class="game" id="game-container" style="display: none;">
+    <h1>The Mystery of Monty Hall</h1>
+    <div id="room-name"></div>
+    <div id="room-art-container" class="art-container"></div>
+    <div id="room-desc"></div>
+    <div id="exits"></div>
+
+    <div id="map-container" style="display: none;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <h2 style="font-size: 1rem; margin: 0;">Map</h2>
+        <button id="map-toggle-btn" style="padding: 0.4rem 0.8rem; background: var(--accent); color: var(--bg); border: none; border-radius: 0.5rem; cursor: pointer; font-size: 0.8rem; font-weight: 600; transition: all 0.2s;">Tree View</button>
+      </div>
+      <svg id="map-svg" width="100%" height="400"></svg>
+    </div>
+
+    <div id="log"></div>
+
+    <div id="input-line">
+      <input id="command" type="text" autocomplete="off"
+             placeholder="Type commands here..." />
+    </div>
+
+    <div id="code-input-container" style="display: none; margin-top: 1rem;">
+      <div style="display: flex; gap: 0.5rem; align-items: center;">
+        <label for="code-input" style="font-size: 0.9rem;">Enter Code:</label>
+        <input id="code-input" type="text" autocomplete="off" 
+               placeholder="Enter the code..." 
+               style="flex: 1; background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(148, 163, 184, 0.35); border-radius: 0.5rem; padding: 0.4rem 0.6rem; color: var(--text); font-size: 1rem; letter-spacing: 0.1em; text-transform: uppercase;" />
+        <button id="submit-code-btn" style="padding: 0.4rem 0.8rem; background: var(--accent); color: var(--bg); border: none; border-radius: 0.5rem; cursor: pointer; font-weight: 600;">Submit</button>
+      </div>
+    </div>
+
+    <div id="win-message" style="display: none; margin-top: 1rem; padding: 1rem; background: rgba(34, 197, 94, 0.2); border: 2px solid rgba(34, 197, 94, 0.5); border-radius: 0.5rem; text-align: center;">
+      <h2 style="color: #22c55e; margin: 0 0 0.5rem 0;">🎉 Congratulations! 🎉</h2>
+      <p style="margin: 0; font-size: 1.1rem;">You have solved the Mystery of Monty Hall!</p>
+    </div>
+
+    <div class="footer">Written by Andrew Galbraith</div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
